@@ -10,3 +10,9 @@ Demo clinic data is added automatically the first time the application starts.
 
 Install Docker Desktop, open a terminal in this folder, and run `docker compose up --build`.
 Then open http://localhost:5173 for the app or http://localhost:8000/docs for the API.
+
+## Working with appointments
+
+The API documentation at `/docs` lets you inspect and try the available endpoints. Use `GET /api/services` to find a service ID, then provide it when creating an appointment with `POST /api/appointments`. Dates use `YYYY-MM-DD` and scheduled times use 24-hour `HH:MM` format.
+
+The appointment list and dashboard accept a `day` query parameter, for example `/api/appointments?day=2026-12-01`. If omitted, they use the server's current date. A new appointment that overlaps an existing appointment or blocked slot is rejected with HTTP 409; its duration comes from the selected service.
